@@ -37,6 +37,8 @@ const float gyHigh = 100.0;
 long irMin = 0;
 long irMax = 0;
 long irAvg = 0;
+constexpr uint8_t I2C_SDA_PIN = 21;
+constexpr uint8_t I2C_SCL_PIN = 22;
 
 void readSensorTask(void* pvParameters) {
   for (;;) {
@@ -113,6 +115,7 @@ void displayTask(void* pvParameters) {
 
 void setup() {
   Serial.begin(115200);
+  Wire.begin(I2C_SDA_PIN, I2C_SCL_PIN);
 
   tft.init();
   tft.fillScreen(0x9fd4);

@@ -19,6 +19,8 @@ Adafruit_MPU6050 mpu;
 int steps = 4000;
 int angle = 0;
 int calories = 0;
+constexpr uint8_t I2C_SDA_PIN = 21;
+constexpr uint8_t I2C_SCL_PIN = 22;
 
 // Mutex for protecting steps variable
 SemaphoreHandle_t stepsMutex;
@@ -67,6 +69,7 @@ void displayTask(void* pvParameters) {
 
 void setup() {
   Serial.begin(115200);
+  Wire.begin(I2C_SDA_PIN, I2C_SCL_PIN);
 
   tft.init();
   tft.fillScreen(TFT_BLACK);
@@ -74,7 +77,7 @@ void setup() {
   tft.setTextColor(TFT_WHITE);
   tft.setCursor(0, 0);
 
-  if (!mpu.begin()) {
+  if (!mpu.begin(0x68, &Wire)) {
     Serial.println("Sensor init failed");
     while (1)
       yield();

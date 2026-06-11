@@ -23,7 +23,7 @@ void read_mpu(void *Parameter)
 {
   Adafruit_MPU6050 mpu;
 
-  mpu.begin(MPU6050_ADDRESS);
+  mpu.begin(MPU6050_ADDRESS, &Wire);
 
   while (true) {
     sensors_event_t a, g, temp;
@@ -62,6 +62,7 @@ void read_mpu(void *Parameter)
 void setup() {
   // put your setup code here, to run once:
  Serial.begin(115200);
+  Wire.begin(I2C_SDA_PIN, I2C_SCL_PIN);
   xTaskCreatePinnedToCore(
     read_mpu,   //vTask Code
     "MPU6050Task", // Name

@@ -15,6 +15,10 @@ MAX30105 particleSensor;
 TFT_eSPI tft = TFT_eSPI();  
 // Adafruit_MPU6050 mpu;
 
+constexpr int SCREEN_W = 240;
+constexpr int SCREEN_H = 240;
+constexpr int CENTER_X = SCREEN_W / 2;
+
 const byte RATE_SIZE = 4; 
 byte rates[RATE_SIZE]; 
 byte rateSpot = 0;
@@ -44,15 +48,19 @@ const float gyHigh = 100.0;
 long irMin = 0;
 long irMax = 0;
 long irAvg = 0;
+constexpr uint8_t I2C_SDA_PIN = 21;
+constexpr uint8_t I2C_SCL_PIN = 22;
 
 void setup() {
   Serial.begin(115200);
+  Wire.begin(I2C_SDA_PIN, I2C_SCL_PIN);
 
   tft.init();
-  tft.fillScreen(0x9fd4);
   tft.setRotation(0);
+  tft.fillScreen(0x9fd4);
   tft.setTextWrap(true, true);
-  tft.setTextColor(TFT_WHITE);
+  tft.setTextDatum(MC_DATUM);
+  tft.setTextColor(TFT_WHITE, 0x9fd4);
   tft.setCursor(0, 0);
 
   //oxy_init
@@ -70,17 +78,17 @@ void setup() {
 
   //graph_init
 
-  gr.createGraph(100, 40, 0x9fd4);
+  gr.createGraph(210, 80, 0x9fd4);
   gr.setGraphScale(gxLow, gxHigh, gyLow, gyHigh);
   tr.startTrace(TFT_BLACK);
   gr.setGraphGrid(gxLow, 101.0, gyLow, 101.0, TFT_BLACK); 
-  gr.drawGraph(14, 80);
+  gr.drawGraph(15, 115);
 
 }
 
 void loop() {
   //tft.fillScreen(0x9fd4);
-  tft.fillRect(0, 0, 128, 60, 0x9fd4);
+  tft.fillRect(0, 0, SCREEN_W, 90, 0x9fd4);
   long irValue = particleSensor.getIR();
 
   if (checkForBeat(irValue) == true)
@@ -104,12 +112,12 @@ void loop() {
   char beatAvgstr[10];
   itoa(beatAvg, beatAvgstr, 10);
   if (irValue < 50000) {
-    tft.drawCentreString("No finger?", 64, 20, 2);
+    tft.drawString("No finger?", CENTER_X, 34, 4);
   } 
   else {
-    tft.drawCentreString(beatAvgstr, 64, 20, 4);
+    tft.drawString(beatAvgstr, CENTER_X, 32, 7);
   }
-  tft.drawCentreString("Heart Rate", 64, 50, 2);
+  tft.drawString("Heart Rate", CENTER_X, 76, 4);
   delay(20);
 
   static float gx = 0.0, gy = 0.0;
@@ -121,7 +129,7 @@ void loop() {
   irAvg = (irAvg + irValue) / 2;
   if (gx > gxHigh) {
       gx = 0.0;
-      gr.drawGraph(14, 80);
+      gr.drawGraph(15, 115);
       tr.startTrace(TFT_BLACK);
       irMax = irAvg + 250;
       irMin = irAvg - 250;

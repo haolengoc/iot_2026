@@ -15,13 +15,13 @@
 
 TFT_eSPI tft = TFT_eSPI();  
 
-const char* ssid = "robocon-ER";
-const char* password = "12345678";
+const char* ssid = "UEH-N1";
+const char* password = "tuibinhthuong";
 
 String weekDays[7] = {"Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"};
 String months[12] = {"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"};
 
-#define NTP_OFFSET 19800 // In seconds (IST offset)
+#define NTP_OFFSET 25200 // In seconds (Vietnam UTC+7 offset)
 #define NTP_INTERVAL 60 * 1000 // In milliseconds
 #define NTP_ADDRESS "time.google.com"
 

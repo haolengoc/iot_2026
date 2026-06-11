@@ -3,12 +3,15 @@
 #include <Wire.h>
 
 Adafruit_MPU6050 mpu;
+constexpr uint8_t I2C_SDA_PIN = 21;
+constexpr uint8_t I2C_SCL_PIN = 22;
 
 void setup(void) {
 	Serial.begin(115200);
+	Wire.begin(I2C_SDA_PIN, I2C_SCL_PIN);
 
 	// Try to initialize!
-	if (!mpu.begin()) {
+	if (!mpu.begin(0x68, &Wire)) {
 		Serial.println("Failed to find MPU6050 chip");
 		while (1) {
 		  delay(10);

@@ -19,12 +19,14 @@ int beatAvg;
 
 TaskHandle_t readsensor;
 MAX30105 particleSensor;
+constexpr uint8_t I2C_SDA_PIN = 21;
+constexpr uint8_t I2C_SCL_PIN = 22;
 
 
 void initilize_sensor()
 {
     // Initialize sensor
-  if (!particleSensor.begin(Wire, I2C_SPEED_FAST)) //Use default I2C port, 400kHz speed
+  if (!particleSensor.begin(Wire, I2C_SPEED_FAST)) //Use shared I2C bus, 400kHz speed
   {
     Serial.println("MAX30105 was not found. Please check wiring/power. ");
     while (1);
@@ -81,6 +83,7 @@ void setup() {
   // put your setup code here, to run once:
 
   Serial.begin(115200);
+Wire.begin(I2C_SDA_PIN, I2C_SCL_PIN);
 initilize_sensor();
 
 xTaskCreatePinnedToCore(readdata, "Data Read", 4096, NULL, 1, &readsensor, app_cpu);

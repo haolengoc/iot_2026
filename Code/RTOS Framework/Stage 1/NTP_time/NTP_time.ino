@@ -1,12 +1,12 @@
 #include <WiFi.h>
 #include "time.h"
 
-const char* ssid       = "robocon-ER";
-const char* password   = "12345678";
+const char* ssid       = "UEH-N1";
+const char* password   = "tuibinhthuong";
 
 const char* ntpServer = "asia.pool.ntp.org";
-const long  gmtOffset_sec = 18900;
-const int   daylightOffset_sec = 3600;
+const long  gmtOffset_sec = 25200;
+const int   daylightOffset_sec = 0;
 
 
 TaskHandle_t Timefetch;

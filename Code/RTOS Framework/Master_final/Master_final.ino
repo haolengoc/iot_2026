@@ -20,19 +20,22 @@
   static const BaseType_t app_cpu = 1;
 #endif
 
+constexpr uint8_t I2C_SDA_PIN = 21;
+constexpr uint8_t I2C_SCL_PIN = 22;
+
 // dispaly and sensor init
 MAX30105 particleSensor;
 TFT_eSPI tft = TFT_eSPI();  
 Adafruit_MPU6050 mpu;
 
 // wifi credentials
-const char* ssid = "robocon-ER";
-const char* password = "12345678";
+const char* ssid = "UEH-N1";
+const char* password = "tuibinhthuong";
 
 String weekDays[7] = {"Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"};
 String months[12] = {"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"};
 
-#define NTP_OFFSET 19800 // In seconds (IST offset)
+#define NTP_OFFSET 25200 // In seconds (Vietnam UTC+7 offset)
 #define NTP_INTERVAL 60 * 1000 // In milliseconds
 #define NTP_ADDRESS "time.google.com"
 
@@ -76,7 +79,7 @@ static hw_timer_t *timer = NULL;
 // button variables
 int taskNumber = 1;
 int pinValue = 0;
-#define PIN_INPUT 23
+#define PIN_INPUT 13
 #define TIMER_INTERVAL_MS 5000
 
 // mutexes and semaphores
@@ -121,7 +124,7 @@ void mux302_init()
 
 void mpu_init()
 {
-   if (!mpu.begin()) {
+   if (!mpu.begin(0x68, &Wire)) {
     Serial.println("Sensor init failed");
     while (1)
       yield();
@@ -398,6 +401,7 @@ void setup() {
   // put your setup code here, to run once:
   Serial.begin(115200);
   vTaskDelay(1000 / portTICK_PERIOD_MS);
+  Wire.begin(I2C_SDA_PIN, I2C_SCL_PIN);
   tft_init();
   wifi_connect();
   mux302_init();

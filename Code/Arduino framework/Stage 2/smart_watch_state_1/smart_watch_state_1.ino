@@ -1,39 +1,26 @@
 //STATE 1 Time and Date
 
-#include <Adafruit_MPU6050.h>
-#include <Adafruit_Sensor.h>
 #include <Wire.h>
 #include <TFT_eSPI.h>
 #include <SPI.h>
-#include "MAX30105.h"
-#include "heartRate.h"
 #include <NTPClient.h>
 #include <WiFiUdp.h>
 #include <WiFi.h>
-#include <TFT_eWidget.h>
 #include "string.h"
 
+TFT_eSPI tft = TFT_eSPI();
 
-MAX30105 particleSensor;
+constexpr int SCREEN_W = 240;
+constexpr int SCREEN_H = 240;
+constexpr int CENTER_X = SCREEN_W / 2;
 
-TFT_eSPI tft = TFT_eSPI();  
-Adafruit_MPU6050 mpu;
-
-const byte RATE_SIZE = 4; 
-byte rates[RATE_SIZE]; 
-byte rateSpot = 0;
-long lastBeat = 0; 
-
-float beatsPerMinute;
-int beatAvg;
-
-const char* ssid     = "S.B";
-const char* password = "sahil@123";
+const char* ssid     = "UEH-N1";
+const char* password = "tuibinhthuong";
 
 String weekDays[7]={"Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"};
 String months[12]={"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"};
 
-#define NTP_OFFSET  19800 // In seconds
+#define NTP_OFFSET  25200 // In seconds (Vietnam UTC+7)
 #define NTP_INTERVAL 60 * 1000    // In miliseconds
 #define NTP_ADDRESS  "time.google.com"
 
@@ -59,8 +46,9 @@ void setup() {
 
   tft.init();
   tft.setRotation(0);
-  tft.fillRectVGradient(0, 0, 128, 160, TFT_BLACK, TFT_RED);
-  tft.setTextColor(TFT_WHITE);
+  tft.setTextDatum(MC_DATUM);
+  tft.setTextColor(TFT_WHITE, TFT_BLACK);
+  tft.fillRectVGradient(0, 0, SCREEN_W, SCREEN_H, TFT_BLACK, TFT_RED);
 
 }
 
@@ -76,11 +64,11 @@ void loop() {
   int currentYear = ptm->tm_year+1900;
   String weekDay = weekDays[timeClient.getDay()];
 
-  tft.drawCentreString(formattedTime, 64, 50, 4);
+  tft.fillRectVGradient(0, 0, SCREEN_W, SCREEN_H, TFT_BLACK, TFT_RED);
+  tft.drawString(formattedTime, CENTER_X, 82, 7);
   String currentDate = String(monthDay) + "/" + String(currentMonth) + "/" + String(currentYear);
-  tft.drawCentreString(currentDate, 64, 75, 2);
-  tft.drawCentreString(weekDay, 64, 90, 2);
-  delay(500);
-  tft.fillRectVGradient(0, 0, 128, 160, TFT_BLACK, TFT_RED);
+  tft.drawString(currentDate, CENTER_X, 145, 4);
+  tft.drawString(weekDay, CENTER_X, 182, 4);
+  delay(1000);
   Serial.println(formattedTime);
 }

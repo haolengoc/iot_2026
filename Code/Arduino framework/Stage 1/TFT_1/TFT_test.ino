@@ -5,11 +5,11 @@
 #include <TFT_eSPI.h>
 #include <SPI.h>
 
-const char* ssid     = "pranit";
-const char* password = "1234567890";
+const char* ssid     = "UEH-N1";
+const char* password = "tuibinhthuong";
 TFT_eSPI tft = TFT_eSPI();  
 
-#define NTP_OFFSET  19800 // In seconds
+#define NTP_OFFSET  25200 // In seconds (Vietnam UTC+7)
 #define NTP_INTERVAL 60 * 1000    // In miliseconds
 #define NTP_ADDRESS  "1.asia.pool.ntp.org"
 
